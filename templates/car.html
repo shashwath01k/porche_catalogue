@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ car.name if car else 'Not found' }} - Porsche catalogue{% endblock %}
+{% block content %}
+{% if car %}
+<section class="detail">
+  <img src="{{ url_for('static', filename=car.image) }}" alt="{{ car.name }}">
+  <div class="detail-info">
+    <h2>{{ car.name }}</h2>
+    <p class="muted">{{ car.year }}</p>
+    <p class="price">{{ car.price }}</p>
+    <p>{{ car.description }}</p>
+
+    <div class="spec-list">
+      <p><strong>Engine:</strong> {{ car.specs.engine }}</p>
+      <p><strong>Power:</strong> {{ car.specs.power }}</p>
+      <p><strong>Top speed:</strong> {{ car.specs.top_speed }}</p>
+      <p><strong>0-100 km/h:</strong> {{ car.specs.acceleration }}</p>
+      <p><strong>Transmission:</strong> {{ car.specs.transmission }}</p>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="{{ url_for('car_specs', car_id=car.id) }}">Full specs</a>
+      <a class="btn ghost" href="{{ url_for('contact') }}">Enquire</a>
+    </div>
+  </div>
+</section>
+{% else %}
+<div class="notfound">
+  <p>Car not found.</p>
+  <a class="btn" href="{{ url_for('home') }}">Back to gallery</a>
+</div>
+{% endif %}
+{% endblock %}

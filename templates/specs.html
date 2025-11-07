@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ car.name if car else 'Specs' }} - Specs{% endblock %}
+{% block content %}
+<section class="specs-page">
+  {% if car %}
+    <h2>{{ car.name }} — Full technical specs</h2>
+
+    <div class="specs-grid">
+      <div class="spec-row"><span class="label">Model</span><span>{{ car.name }}</span></div>
+      <div class="spec-row"><span class="label">Year</span><span>{{ car.year }}</span></div>
+      <div class="spec-row"><span class="label">Price</span><span>{{ car.price }}</span></div>
+      <div class="spec-row"><span class="label">Engine</span><span>{{ car.specs.engine }}</span></div>
+      <div class="spec-row"><span class="label">Power</span><span>{{ car.specs.power }}</span></div>
+      <div class="spec-row"><span class="label">Top speed</span><span>{{ car.specs.top_speed }}</span></div>
+      <div class="spec-row"><span class="label">0-100 km/h</span><span>{{ car.specs.acceleration }}</span></div>
+      <div class="spec-row"><span class="label">Transmission</span><span>{{ car.specs.transmission }}</span></div>
+    </div>
+
+    <a class="btn" href="{{ url_for('car_detail', car_id=car.id) }}">Back to details</a>
+  {% else %}
+    <h2>Specs not found</h2>
+    <p>We couldn't find this car's specs. Maybe the ID in the URL is wrong.</p>
+    <p>Try going back to the gallery: <a class="btn" href="{{ url_for('home') }}">Home</a></p>
+  {% endif %}
+</section>
+{% endblock %}

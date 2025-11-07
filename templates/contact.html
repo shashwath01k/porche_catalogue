@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<section class="contact-page">
+  <h2>Contact / Enquiry</h2>
+
+  {% if sent %}
+    <div class="sent">
+      <p>Thanks — your message has been recorded (locally). We'll get back to you.</p>
+      <a class="btn" href="{{ url_for('home') }}">Back to home</a>
+    </div>
+  {% else %}
+    <form method="post" class="contact-form">
+      <label for="name">Name</label>
+      <input id="name" name="name" required>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button class="btn" type="submit">Send</button>
+    </form>
+    <p style="color:var(--muted); margin-top:10px;">Note: this demo does not send emails. It only simulates sending and shows a confirmation.</p>
+  {% endif %}
+</section>
+{% endblock %}
