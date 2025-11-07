@@ -1,33 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Porsche catalogue</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-  <header>
-    <h1>Porsche catalogue</h1>
-    <p>Pick a car to view details</p>
-  </header>
+{% extends "base.html" %}
+{% block title %}Home - Porsche catalogue{% endblock %}
 
-  <main class="gallery">
-    {% for car in cars %}
-    <div class="card">
-      <a href="{{ url_for('car_detail', car_id=car.id) }}">
-        <img src="{{ url_for('static', filename=car.image) }}" alt="{{ car.name }}">
-        <div class="info">
-          <h2>{{ car.name }}</h2>
-          <p class="muted">{{ car.year }} • {{ car.price }}</p>
-        </div>
-      </a>
+{% block content %}
+<header class="hero">
+  <h1>Porsche catalogue</h1>
+  <p>Pick a car to view details or open full specs</p>
+</header>
+
+<section class="gallery">
+  {% for car in cars %}
+  <article class="card">
+    <a class="card-link" href="{{ url_for('car_detail', car_id=car.id) }}">
+      <img src="{{ url_for('static', filename=car.image) }}" alt="{{ car.name }}">
+      <div class="info">
+        <h2>{{ car.name }}</h2>
+        <p class="muted">{{ car.year }} • {{ car.price }}</p>
+      </div>
+    </a>
+    <div class="card-actions">
+      <a class="btn small" href="{{ url_for('car_specs', car_id=car.id) }}">View specs</a>
+      <a class="btn small ghost" href="{{ url_for('car_detail', car_id=car.id) }}">Details</a>
     </div>
-    {% endfor %}
-  </main>
-
-  <footer>
-    <p>Made simple for learning • Enjoy!</p>
-  </footer>
-</body>
-</html>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}
